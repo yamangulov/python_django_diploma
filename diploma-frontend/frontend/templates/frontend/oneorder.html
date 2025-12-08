@@ -79,12 +79,12 @@
                   <div class="Cart-block Cart-block_row">
                     <div class="Cart-block Cart-block_pict">
                       <a class="Cart-pict" href="#">
-                        <img class="Cart-img" :src="product.images[0].src" :alt="product.images[0].alt"/>
+                        <img class="Cart-img" :src="product.images && product.images.length > 0 ? product.images[0].src : '/static/frontend/assets/img/logo.png'" :alt="product.title"/>
                       </a>
                     </div>
                     <div class="Cart-block Cart-block_info">
                       <a class="Cart-title" href="#">${product.title}$</a>
-                      <div class="Cart-desc">${product.shortDescription}$</div>
+                      <div class="Cart-desc">${product.description || ''}$</div>
                     </div>
                     <div class="Cart-block Cart-block_price">
                       <div class="Cart-price">${product.price}$$</div>
@@ -99,7 +99,8 @@
                     <strong class="Cart-title">Итого:<span class="Cart-price">${totalCost}$$</span>
                     </strong>
                   </div>
-                  <div class="Cart-block"><a class="btn btn_primary btn_lg" :href="`/payment/${orderId}/`">Оплатить</a>
+                  <div v-if="status !== 'paid'" class="Cart-block">
+                    <a class="btn btn_primary btn_lg" :href="`/payment/${orderId}/`">Оплатить</a>
                   </div>
                 </div>
               </div>

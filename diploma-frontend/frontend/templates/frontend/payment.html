@@ -20,29 +20,18 @@
     <div class="Section">
       <div class="wrap">
         <form class="form Payment" @submit.prevent="submitPayment">
-          <div class="Payment-card">
+          <!-- Оплата картой -->
+          <div v-if="paymentType === 'online'" class="Payment-card">
             <div class="form-group">
-              <!-- <label for="number" class="form-label">Номер карты
+              <label for="numero1" class="form-label">Номер карты
                 <input class="form-input Payment-bill"
-                       id="number1"
-                       name="number1"
+                       id="numero1"
+                       name="numero1"
                        type="text"
                        placeholder="9999 9999 9999 9999"
-                       data-mask="9999 9999 9999 9999"
-                       v-model="number1"
+{#                       data-mask="9999 9999 9999 9999"#}
+                       v-model="number"
                        data-validate="require pay"/>
-              </label> -->
-              <label for="number1"  class="form-label">
-                Номер карты
-                <input class="form-input Payment-bill"
-                       id="number1"
-                       name="number1"
-                       type="text"
-                       data-validate="require"
-                       placeholder="9999 9999 9999 9999"
-                       v-model="number1"
-                       maxlength="16"
-                >
               </label>
             </div>
             <div class="form-group ">
@@ -52,7 +41,7 @@
                        id="month"
                        name="month"
                        type="text"
-                       data-mask="99"
+{#                       data-mask="99"#}
                        data-validate="require"
                        placeholder="12"
                        v-model="month"
@@ -66,7 +55,7 @@
                        id="year"
                        name="year"
                        type="text"
-                       data-mask="99"
+{#                       data-mask="99"#}
                        data-validate="require"
                        placeholder="23"
                        v-model="year"
@@ -80,7 +69,7 @@
                        id="code"
                        name="code"
                        type="text"
-                       data-mask="999"
+{#                       data-mask="999"#}
                        data-validate="require"
                        placeholder="000"
                        v-model="code"
@@ -101,6 +90,28 @@
               </label>
             </div>
           </div>
+          
+          <!-- Оплата со случайного счета -->
+          <div v-if="paymentType === 'someone'" class="Payment-card">
+            <div class="form-group">
+              <label for="accountNumber" class="form-label">Номер счета
+                <input class="form-input Payment-bill"
+                       id="accountNumber"
+                       name="accountNumber"
+                       type="text"
+                       placeholder="9999 9999"
+{#                       data-mask="9999 9999"#}
+                       v-model="accountNumber"
+                       data-validate="require pay"/>
+              </label>
+            </div>
+            <div class="form-group">
+              <button type="button" @click="generateRandomAccount" class="btn btn_success">
+                Сгенерировать случайный счет
+              </button>
+            </div>
+          </div>
+          
           <div class="Payment-pay">
             <button class="btn btn_primary" type="submit">Оплатить</button>
           </div>
