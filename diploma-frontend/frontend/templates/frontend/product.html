@@ -23,7 +23,7 @@
 
               <!-- Основное фото -->
               <div class="ProductCard-photo">
-                <img :src="product?.images ? product.images[activePhoto].src : null" :alt="product?.images ? product.images[activePhoto].alt : null"/>
+                <img :src="product?.images && product.images.length > activePhoto ? product.images[activePhoto].src : null" :alt="product?.images && product.images.length > activePhoto ? product.images[activePhoto].alt : null"/>
               </div>
               <!-- Основное фото -->
               
@@ -33,7 +33,7 @@
                   <img :src="image.src" :alt="image.alt"/>
                 </a>
               </div>
-              <!-- Миниатюры -->
+
 
             </div>
             <div class="ProductCard-desc">
@@ -64,7 +64,7 @@
                   </div>
                 </div>
                 <div class="ProductCard-cartElement">
-                  <button class="btn btn_primary" @click="addToBasket(product, count)">
+                  <button class="btn btn_primary" @click="addToCart(product.id, count)">
                     <img class="btn-icon" src="/static/frontend/assets/img/icons/card/cart_white.svg" alt="cart_white.svg"/>
                     <span class="btn-content">Add To Cart</span>
                   </button>
@@ -140,6 +140,7 @@
                 </header>
                 <div class="Tabs-addComment">
                   <form class="form" @submit.prevent="submitReview">
+                      {% csrf_token %}
                     <div class="form-group">
                       <textarea class="form-textarea" name="review" id="review" placeholder="Review" v-model="review.text"></textarea>
                     </div>

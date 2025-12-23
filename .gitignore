@@ -1,2 +1,5 @@
-
+.idea
+.venv
 .DS_Store
+/diploma_backend/.env.template
+/.env.template

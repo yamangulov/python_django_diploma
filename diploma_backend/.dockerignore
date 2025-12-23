@@ -1,0 +1,28 @@
+Dockerfile
+.dockerignore
+.git
+__pycache__
+*.pyo
+*.pyd
+.Python
+env
+venv
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+.tox
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.mypy_cache
+.pytest_cache
+.hypothesis
+node_modules
+# Exclude media files if not needed in build
+#media/
+# Exclude db if using fresh migrate
+# db.sqlite3
