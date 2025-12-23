@@ -30,7 +30,7 @@ var mix = {
             this.getCatalogs()
         },
         getTags() {
-            this.getData('/api/tags', { category: this.category })
+            this.getData('/api/tags/', { category: this.category })
                 .then(data => this.topTags = data.map(tag => ({
                     ...tag,
                     selected: false
@@ -52,7 +52,7 @@ var mix = {
             if (max !== 50000) {
                 this.filter.maxPrice = max
             }
-            this.getData("/api/catalog", {
+            this.getData("/api/catalog/", {
                 filter: {
                     ...this.filter,
                     minPrice: min,
@@ -73,6 +73,10 @@ var mix = {
                 }).catch(() => {
                     console.warn('Ошибка при получении каталога')
                 })
+        },
+        addToCart(productId) {
+            window.catalogAPI.addToCart(productId, 1);
+            alert('Товар добавлен в корзину');
         }
     },
     mounted() {
@@ -81,7 +85,7 @@ var mix = {
             :  null
 
         if(location.pathname.startsWith('/catalog/')) {
-            const category = location.pathname.replace('/catalog/', '').replace('/', '')
+            const category = location.pathname.replace('/catalog/', '').replace(/\//g, '')
             this.category = category.length ? Number(category) : null
         }
 

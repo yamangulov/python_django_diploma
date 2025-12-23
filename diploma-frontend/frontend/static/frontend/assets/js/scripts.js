@@ -170,8 +170,8 @@ var form = function(){
                             break;
                         case 'pay':
                             var val = $this.val().replaceAll(' ', '');
-                            if (val.length !== 16) {
-                                message += 'Некорректный номер карты.';
+                            if (val.length > 8) {
+                                message += 'Номер не должен превышать 8 цифр.';
                                 error = true;
                             }
                             break;
@@ -287,7 +287,7 @@ var range = function(){
         init: function(){
             var $range = $('.range'),
                 $line = $range.find('.range-line');
-            
+
             $line.ionRangeSlider({
                 onStart: function(data){
                     $('.rangePrice').text('$' + data.from + ' - $' + data.to)
@@ -615,18 +615,18 @@ var Profile = function(){
                     ext = file.name.split('.').pop();
                     if (ext==='png' || ext==='jpg' || ext==='gif') {
                         var reader = new FileReader();
-    
+
                         reader.onload = function(e) {
                             $(input).closest($avatar).find('.Profile-img img').attr('src', e.target.result);
                         }
-    
+
                         reader.readAsDataURL(file);
                         return true;
                     }
                     return false;
                 }
             }
-            
+
             $avatarfile.change(function() {
                 var $thisAvatar = $(this).closest($avatar);
                 if(readURL(this)){
@@ -705,12 +705,12 @@ var Order = function(){
                         .closest('.menu-item')
                         .addClass('menu-item_ACTIVE');
                 }
-                
+
             });
         }
     };
 };
-Order().init();
+// Order().init();
 var Account = function(){
     return {
         init: function(){
@@ -736,7 +736,7 @@ var Payment = function(){
             $('.Payment-pay .btn').on('click', function(e){
                 var $this = $(this),
                     $validate = $this.closest('.form').find('[data-validate]');
-    
+
                 $validate.each(function(){
                     var $this = $(this);
                     $this.trigger('blur');
@@ -748,7 +748,7 @@ var Payment = function(){
         }
     };
 };
-Payment().init();
+// Payment().init();
 var Tabs = function(){
     var $tabs = $('.Tabs');
     var $tabsLink = $('.Tabs-link');
